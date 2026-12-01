@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageIntro, pageWidth } from "@/components/ui/page-ui";
+import { PageIntro } from "@/components/ui/page-ui";
 import { ActivityLibrary } from "@/components/activity/activity-library";
 
 export const metadata: Metadata = {

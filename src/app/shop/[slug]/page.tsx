@@ -37,7 +37,7 @@ export default async function ProductPage({
   const product = products.find((item) => item.slug === slug);
   if (!product) notFound();
   return (
-    <main id="main">
+    <main id="main" className="pt-20 tablet:pt-24">
       <div className={pageWidth}>
         <Link
           className="mb-7 inline-flex items-center gap-2 text-[max(14px,1vw)] font-extrabold hover:text-orange"

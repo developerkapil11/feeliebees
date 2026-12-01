@@ -178,7 +178,7 @@ export function Footer() {
         >
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-1/2 z-0 h-3 w-[68%] -translate-x-1/2 rounded-[50%] bg-[#31552f]/24 blur-[5px]"
+            className="footer-heartly-shadow absolute -bottom-0.5 left-[10%] z-0 h-[7.25%] w-[92%]"
           />
 
           <Image

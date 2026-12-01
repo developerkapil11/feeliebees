@@ -10,7 +10,7 @@ const buttonStyles = {
   orange: "button-orange",
 };
 
-export default function Activities({ src }: { src: string }) {
+export default function Activities() {
   const router = useRouter();
   return (
     <section

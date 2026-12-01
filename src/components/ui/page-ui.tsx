@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Emblem } from "./brand";
 
 export const button =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 px-6 py-3 text-[max(14px,1.05vw)] font-extrabold leading-tight shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:translate-y-0 disabled:opacity-50 [&>svg]:size-[1.1em]";
@@ -140,7 +139,7 @@ export function PageIntro({
             compact
               ? "text-[clamp(30px,3.2vw,64px)]"
               : "text-[clamp(36px,4.5vw,100px)]"
-          } leading-[1.04] tracking-[-.035em]`}
+          } leading-[1.04] tracking-[-.035em] text-orange`}
         >
           {title}
         </h1>

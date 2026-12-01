@@ -110,7 +110,7 @@ export function CartPage() {
                 </Link>
 
                 <div className="flex min-w-0 flex-col justify-between gap-5">
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start justify-between gap-4 max-[26.25rem]:flex-col">
                     <div>
                       <Link href="/shop" className="hover:text-orange">
                         <h2 className="text-2xl font-extrabold leading-tight text-navy">
@@ -124,7 +124,7 @@ export function CartPage() {
                         Demo price for layout preview
                       </p>
                     </div>
-                    <p className="shrink-0 text-lg font-black text-navy">
+                    <p className="shrink-0 text-lg font-black text-navy max-[26.25rem]:w-full">
                       {formatCartPrice(cartProduct.price * quantity)}
                     </p>
                   </div>

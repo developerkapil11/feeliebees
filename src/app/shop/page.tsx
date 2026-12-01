@@ -9,6 +9,10 @@ import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import { ProductGallery } from "@/components/shop/product-gallery";
 import { button } from "@/components/ui/page-ui";
 import { products } from "@/lib/content";
+import {
+  cartProduct,
+  formatCartPrice,
+} from "@/lib/cart";
 
 export const metadata: Metadata = {
   title: "Heartly’s Pocket of Feelings | FeelieBees",
@@ -107,6 +111,19 @@ export default function ShopPage() {
               <span>3–7</span>
             </div>
 
+            {/* Product Price */}
+            <div className="mt-5">
+              <div className="flex items-baseline gap-2">
+                <span className="text-[clamp(32px,3vw,42px)] font-extrabold tracking-tight text-navy">
+                  {formatCartPrice(cartProduct.price)}
+                </span>
+              </div>
+
+              <p className="mt-1 text-sm text-navy/75">
+                One complete feelings kit · Everything included
+              </p>
+            </div>
+
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row tablet:flex-col desktop:flex-row">
               <AddToCartButton
                 className={`${button} button-orange px-6`}
@@ -123,7 +140,7 @@ export default function ShopPage() {
         </div>
       </section>
 
-      {/* Growing Through Play: full-width banner, no overlay */}
+      {/* Growing Through Play */}
       <section
         className="relative isolate overflow-hidden border-y border-[#e9e0cf] px-[5%] py-8 tablet:py-10"
         aria-labelledby="growing-title"
@@ -184,7 +201,7 @@ export default function ShopPage() {
         aria-label="What's inside and how it works"
       >
         <div className="mx-auto grid max-w-7xl gap-7 tablet:grid-cols-[.6fr_1.8fr] tablet:gap-8">
-          {/* Compact component list */}
+          {/* What's Inside */}
           <div className="tablet:border-r tablet:border-[#ded9ca] tablet:pr-6">
             <h2 className="text-[clamp(30px,2.8vw,40px)] leading-tight text-orange">
               What’s Inside
@@ -203,7 +220,7 @@ export default function ShopPage() {
             </ul>
           </div>
 
-          {/* How It Works: existing product illustrations */}
+          {/* How It Works */}
           <div>
             <h2
               id="how-it-works-title"

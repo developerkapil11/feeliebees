@@ -8,7 +8,7 @@ export const cartProduct = {
   name: "Heartly’s Pocket of Feelings",
   image: "/assets/shop/heartlys-product-set.png",
   price: 39.99,
-  currency: "GBP",
+  currency: "USD",
   description: "Storybook, Heartly plush, 9 feeling hearts, and 9 emotion cards",
 } as const;
 
@@ -93,8 +93,10 @@ export function clearCart() {
 }
 
 export function formatCartPrice(amount: number) {
-  return new Intl.NumberFormat("en-GB", {
+  const formattedPrice = new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: cartProduct.currency,
+    currency: "USD",
   }).format(amount);
+
+  return `${formattedPrice} USD`;
 }
