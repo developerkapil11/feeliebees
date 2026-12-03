@@ -21,8 +21,8 @@ export const structure: StructureResolver = (S) =>
                     .documentId("homepage-hero")
                     .title("Hero")
                 ),
-              
-                S.listItem()
+
+              S.listItem()
                 .title("Product")
                 .id("homepage-product")
                 .child(
@@ -53,4 +53,9 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("post").title("Posts"),
       S.documentTypeListItem("category").title("Categories"),
       S.documentTypeListItem("author").title("Authors"),
+
+      S.divider(),
+
+      S.documentTypeListItem("activityDownload")
+        .title("Activity Downloads"),
     ]);

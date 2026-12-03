@@ -4,7 +4,7 @@ import { CheckCircle2, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { FormEvent, useId, useState } from "react";
 
-export function ContactForm() {
+export function ContactForm() {  
   const id = useId();
   const { state, error, submit, receipt } = useSubmission("/api/contact");
 
