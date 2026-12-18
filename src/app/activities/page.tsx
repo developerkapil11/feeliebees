@@ -12,7 +12,7 @@ export default function ActivitiesPage() {
   return (
     <main id="main">
       <PageIntro title="Free Activities" art="activities" compact>
-        <p>
+        <p className="max-tablet:text-balance">
           Play, create, and explore feelings together with free printable
           activities inspired by Heartly’s world.
         </p>

@@ -33,15 +33,15 @@ export default function Product({ src }: { src: string }) {
       id="shop"
       aria-labelledby="product-title"
     >
-      <picture className="product-image pointer-events-none col-start-1 row-start-1 block self-end">
+      <picture className="product-image pointer-events-none col-start-1 row-start-2 block self-end">
         <source media="(min-width: 56.3125rem)" srcSet={src} width={2078} height={757} />
         <Image
-          src="/assets/homepage/activities-fox-forest-mobile.png"
+          src="/assets/homepage/adventure-dreamy-foxes.webp"
           alt=""
-          width={941}
-          height={1672}
+          width={2172}
+          height={724}
           unoptimized
-          className="block h-auto w-full"
+          className="block h-auto w-full object-cover object-left max-tablet:aspect-[1.12] max-tablet:mask-t-from-90%"
         />
       </picture>
 

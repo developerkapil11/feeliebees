@@ -151,22 +151,27 @@ export default function Hero({ src }: { src: string }) {
 
   return (
     <section
-      className="hero relative flex min-h-195 flex-col overflow-hidden bg-[#fff9eb] desktop:grid desktop:min-h-0 desktop:grid-cols-1 [&_h1]:mb-4.75 [&_h1]:text-center [&_h1]:text-[clamp(39px,8.7vw,54px)] [&_h1]:leading-none [&_h1]:tracking-[-.035em] [&_h1>span]:text-button-orange! max-desktop:[&_h1>br:first-of-type]:hidden desktop:[&_h1]:mb-4.5 desktop:[&_h1]:text-left desktop:[&_h1]:text-[41px] desktop:[&_h1]:leading-[.91] tablet:[&_h1]:text-[max(43px,4.4vw)] min-[71.9375rem]:[&_h1]:mb-6.25 wide:[&_h1]:mb-[.4em]"
+      className="hero relative flex flex-col overflow-hidden bg-white tablet:grid tablet:grid-cols-1 tablet:bg-[#fff9eb] [&_h1]:mb-4.75 [&_h1]:text-center [&_h1]:text-[clamp(39px,8.7vw,54px)] [&_h1]:leading-none [&_h1]:tracking-[-.035em] [&_h1>span]:text-button-orange! max-desktop:[&_h1>br:first-of-type]:hidden desktop:[&_h1]:mb-4.5 desktop:[&_h1]:text-left desktop:[&_h1]:text-[41px] desktop:[&_h1]:leading-[.91] tablet:[&_h1]:text-[max(43px,4.4vw)] min-[71.9375rem]:[&_h1]:mb-6.25 wide:[&_h1]:mb-[.4em]"
       aria-labelledby="hero-title"
     >
-      <Image
-        src={heroImage}
-        unoptimized
-        alt={
-          content?.heroImage?.alt ||
-          "Heartly’s Pocket of Feelings: Heartly explores different emotions in a sunny meadow"
-        }
-        width={1711}
-        height={919}
-        priority
-        sizes="100vw"
-        className="section-art pointer-events-none absolute inset-0 z-0 h-full w-full object-cover desktop:relative desktop:inset-auto desktop:col-start-1 desktop:row-start-1 desktop:block desktop:h-auto desktop:object-contain hero-art max-desktop:top-auto max-desktop:bottom-0 max-desktop:left-[-70%] max-desktop:h-85 max-desktop:w-[170%] max-desktop:max-w-none max-desktop:object-right"
-      />
+      <picture className="pointer-events-none order-last block tablet:col-start-1 tablet:row-start-1">
+        <source
+          media="(width < 56.3125rem)"
+          srcSet="/assets/homepage/hero-foxes-butterflies-mobile.png"
+          width={941}
+          height={1672}
+        />
+        <Image
+          src={heroImage}
+          unoptimized
+          alt={content?.heroImage?.alt || "Heartly and a little fox watch blue butterflies together"}
+          width={1672}
+          height={941}
+          loading="eager"
+          fetchPriority="high"
+          className="hero-art block h-auto w-full object-cover object-bottom max-tablet:aspect-[1.05] max-tablet:mask-t-from-90%"
+        />
+      </picture>
 
       <div className="hero-inner relative px-[6%] pt-31.25 desktop:col-start-1 desktop:row-start-1 desktop:z-1 desktop:pt-30 desktop:pr-0 desktop:pl-[9%] min-[71.9375rem]:pt-[clamp(125px,8.5vw,165px)] min-[71.9375rem]:pl-[10%] max-[23.75rem]:px-[5%]">
         <div className="hero-copy relative z-1 w-full desktop:w-[47%] tablet:w-[46%] min-[71.9375rem]:w-[43%]">

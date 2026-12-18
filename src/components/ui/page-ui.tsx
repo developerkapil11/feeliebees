@@ -30,7 +30,7 @@ const introArt: Record<
   },
   activities: {
     src: "/assets/hero-banners/activities-page18-foxes-v3.webp",
-    mobileSrc: "/assets/hero-banners/activities-page18-foxes-mobile-v4.webp",
+    mobileSrc: "/assets/hero-banners/activities-page18-foxes-mobile-v3.webp",
     align: "left",
   },
   blog: {
@@ -81,26 +81,33 @@ export function PageIntro({
   const artworkKey = art ?? introArtByTitle[title] ?? "story";
   const artwork = introArt[artworkKey];
   const leftAligned = artwork.align === "left";
-  const bottomAligned = artworkKey === "activities";
+  const isActivities = artworkKey === "activities";
 
   return (
     <section className={`relative grid overflow-hidden border-b border-[#e8e6d6] bg-[#fff9e9]
+          ${isActivities ? "max-tablet:bg-white max-tablet:pb-0" : ""}
           ${
             compact
               ? "min-h-52.5 pt-20 pb-5 tablet:min-h-47.5 tablet:pt-24 tablet:pb-5"
               : "min-h-70 pt-28 pb-8 tablet:min-h-65 tablet:pt-32 tablet:pb-10"
           }`}
       >
-      <Image
-        src={artwork.mobileSrc}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className={`pointer-events-none z-0 object-cover tablet:hidden ${
-          bottomAligned ? "object-bottom" : "object-center"
+      <div
+        className={`pointer-events-none tablet:hidden ${
+          isActivities
+            ? "relative row-start-2 mx-auto aspect-[2.35] w-full max-w-md"
+            : "absolute inset-0"
         }`}
-      />
+      >
+        <Image
+          src={artwork.mobileSrc}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={`object-cover ${isActivities ? "object-bottom" : "object-center"}`}
+        />
+      </div>
 
       <Image
         src={artwork.src}
@@ -109,12 +116,12 @@ export function PageIntro({
         priority
         sizes="100vw"
         className={`pointer-events-none z-0 hidden object-cover tablet:block ${
-          bottomAligned ? "object-bottom" : "object-center"
+          isActivities ? "object-bottom" : "object-center"
         }`}
       />
 
       <div
-        className={`pointer-events-none absolute inset-0 z-1 ${
+        className={`pointer-events-none absolute inset-0 z-1 ${isActivities ? "max-tablet:hidden" : ""} ${
           leftAligned
             ? "bg-[linear-gradient(90deg,#fff9e9fa_0%,#fff9e9e8_31%,#fff9e96b_52%,transparent_72%)] max-tablet:bg-[#fff9e9b8]"
             : "bg-[radial-gradient(ellipse_at_center,#fff9e9f7_0%,#fff9e9e8_30%,#fff9e975_58%,#fff9e914_82%)]"
@@ -122,7 +129,7 @@ export function PageIntro({
       />
 
       <div
-        className={`relative z-2 col-start-1 row-start-1 mx-auto flex w-[88%] flex-col justify-center py-6 tablet:py-8 ${
+        className={`relative z-2 col-start-1 row-start-1 mx-auto flex w-[88%] flex-col justify-center py-6 tablet:py-8 ${isActivities ? "max-tablet:pb-2" : ""} ${
           leftAligned
             ? "items-center text-center tablet:items-start tablet:text-left"
             : "items-center text-center"

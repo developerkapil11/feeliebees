@@ -92,11 +92,13 @@ export function clearCart() {
   writeCart([]);
 }
 
-export function formatCartPrice(amount: number) {
-  const formattedPrice = new Intl.NumberFormat("en-US", {
+export function formatPrice(amount: number) {
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: cartProduct.currency,
   }).format(amount);
+}
 
-  return `${formattedPrice} USD`;
+export function formatCartPrice(amount: number) {
+  return `${formatPrice(amount)} ${cartProduct.currency}`;
 }

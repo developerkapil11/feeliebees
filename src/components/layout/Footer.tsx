@@ -17,17 +17,13 @@ export function Footer() {
   }
 
   return (
-    <footer className="site-footer relative isolate overflow-hidden bg-[#f4f4ec]">
+    <footer className="site-footer relative isolate overflow-hidden bg-[#f4f4ec] max-tablet:grid max-tablet:grid-cols-2">
       {/* Main Footer Content */}
-      <div className="relative z-10 mx-auto w-[86%]">
+      <div className="relative z-10 mx-auto w-[86%] max-tablet:contents">
         <div
           className="
-            grid
-            grid-cols-1
-            gap-8
-            pt-8
-            pb-6
-
+            contents
+            tablet:grid
             tablet:grid-cols-[1fr_2fr_1fr]
             tablet:items-start
             tablet:gap-[4vw]
@@ -36,15 +32,14 @@ export function Footer() {
           "
         >
           {/* Logo */}
-          <div className="flex items-start justify-center tablet:justify-start">
+          <div className="relative z-10 col-start-1 row-start-2 flex items-start justify-end self-center pr-[10%] pb-4 tablet:row-start-1 tablet:justify-start tablet:self-start tablet:p-0">
             <Link
               href="/"
               aria-label="FeelieBees home"
               className="
                 block
-                w-47.5
+                w-[clamp(6rem,32vw,8.25rem)]
                 tablet:w-40
-                desktop:w-65
                 [&_svg]:block
                 [&_svg]:h-auto
                 [&_svg]:w-full
@@ -58,11 +53,11 @@ export function Footer() {
           </div>
 
           {/* Center Content */}
-          <div className="pt-1 text-center tablet:pt-2 tablet:text-left">
+          <div className="col-span-2 row-start-1 px-[7%] pt-6 pb-4 text-center tablet:col-span-1 tablet:col-start-2 tablet:px-0 tablet:pt-2 tablet:pb-0 tablet:text-left">
             {/* Description */}
             <p
               className="
-                max-w-[60ch]
+                mx-auto max-w-[60ch] tablet:mx-0
                 text-[14px]
                 leading-[1.55]
                 tablet:text-[max(13px,1.05vw)]
@@ -80,7 +75,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
-                  mt-4
+                  mt-2 tablet:mt-4
                   inline-flex
                   min-h-10
                   items-center
@@ -100,13 +95,13 @@ export function Footer() {
             <nav
               aria-label="Footer navigation"
               className="
-                mt-6
-                flex
-                flex-wrap
+                mt-3 tablet:mt-6
+                grid grid-cols-[repeat(3,auto)]
+                min-[32rem]:flex min-[32rem]:flex-wrap
                 items-center
                 justify-center
-                gap-x-7
-                gap-y-3
+                gap-x-5 tablet:gap-x-7
+                gap-y-2 tablet:gap-y-3
                 text-[14px]
                 tablet:justify-start
                 tablet:text-[max(13px,1vw)]
@@ -123,9 +118,6 @@ export function Footer() {
               ))}
             </nav>
           </div>
-
-          {/* Right Spacer */}
-          <div className="hidden tablet:block" />
         </div>
       </div>
 
@@ -133,12 +125,13 @@ export function Footer() {
       <div
         className="
           relative
-          mt-2
-          h-37.5
+          col-start-1
+          col-end-3
+          row-start-2
+          pb-3
           w-full
-          tablet:mt-0
+          tablet:pb-0
           tablet:h-20.75
-          desktop:h-47.5
         "
       >
         {/* Full Meadow Image */}
@@ -163,22 +156,28 @@ export function Footer() {
         <div
           className="
             pointer-events-none
-            absolute
-            bottom-1
-            right-[4%]
+            relative
+            ml-[55%]
             z-10
-            w-28.75
+            w-[clamp(5.5rem,26vw,7rem)]
+            tablet:absolute
+            tablet:ml-0
             tablet:bottom-1.5
             tablet:right-[11%]
             tablet:w-41.25
-            desktop:bottom-2
-            desktop:right-[12%]
-            desktop:w-48.75
           "
         >
+          <Image
+            src="/assets/contact/heartly-grass-patch.png"
+            alt=""
+            width={2172}
+            height={724}
+            sizes="(max-width: 900px) 280px, 0px"
+            className="absolute top-[98%] left-[55%] h-auto w-[245%] max-w-none! -translate-x-1/2 -translate-y-[55%] tablet:hidden"
+          />
           <span
             aria-hidden="true"
-            className="footer-heartly-shadow absolute -bottom-0.5 left-[10%] z-0 h-[7.25%] w-[92%]"
+            className="footer-heartly-shadow absolute inset-x-0 bottom-0 h-[8%]"
           />
 
           <Image
@@ -187,26 +186,24 @@ export function Footer() {
             width={948}
             height={1660}
             className="relative z-10 block h-auto w-full object-contain"
-            sizes="
-              (max-width: 767px) 115px,
-              (max-width: 1024px) 165px,
-              195px
-            "
+            sizes="(max-width: 900px) 112px, 165px"
           />
         </div>
       </div>
 
       {/* Bottom Footer */}
-      <div className="relative z-20 mx-auto w-[86%] border-t border-black/10">
+      <div className="relative z-20 col-span-2 mx-auto w-[86%] border-t border-black/10">
         <div
           className="
             flex
             min-h-14.5
             flex-col
             justify-center
-            gap-3
-            py-4
+            gap-1.5 tablet:gap-3
+            py-3 tablet:py-4
             text-[12px]
+            max-tablet:items-center
+            max-tablet:text-center
 
             tablet:flex-row
             tablet:items-center

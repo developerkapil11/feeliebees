@@ -11,7 +11,7 @@ import { button } from "@/components/ui/page-ui";
 import { products } from "@/lib/content";
 import {
   cartProduct,
-  formatCartPrice,
+  formatPrice,
 } from "@/lib/cart";
 
 export const metadata: Metadata = {
@@ -26,12 +26,12 @@ const VIDEO_URL = process.env.NEXT_PUBLIC_HEARTLY_VIDEO_URL || "";
 // Replace this path when the new Growing Through Play banner is ready.
 const GROWING_BANNER = "/assets/shop/woodland-cta-banner-v2.png";
 
-const insideItems = [
-  "Storybook",
-  "Heartly plush",
-  "9 feeling hearts",
-  "9 emotion cards",
-];
+const kit = {
+  storybook: { label: "Storybook", image: "/assets/product-icons/story-book-cutout.png" },
+  plush: { label: "Heartly plush", image: "/assets/product-icons/fox-plush-cutout.png" },
+  hearts: { label: "9 feeling hearts", image: "/assets/product-icons/feeling-hearts-sheet.png" },
+  cards: { label: "9 emotion cards", image: "/assets/product-icons/emotion-cards-fan.png" },
+};
 
 const benefits = [
   "Meaningful Conversations",
@@ -46,7 +46,7 @@ const steps = [
     title: "Read the story",
     description:
       "Join Heartly on a heartwarming adventure about feelings.",
-    image: "/assets/product-icons/story-book-cutout.png",
+    image: kit.storybook.image,
     alt: "Heartly's Pocket of Feelings storybook",
     tone: "bg-[#eef4dc]",
   },
@@ -54,7 +54,7 @@ const steps = [
     title: "Choose a heart",
     description:
       "Pick the feeling heart that matches how you feel.",
-    image: "/assets/product-icons/feeling-hearts-sheet.png",
+    image: kit.hearts.image,
     alt: "Nine feeling hearts",
     tone: "bg-[#fff0dd]",
   },
@@ -62,7 +62,7 @@ const steps = [
     title: "Place & share",
     description:
       "Put the heart with Heartly and talk about it together.",
-    image: "/assets/product-icons/fox-plush-cutout.png",
+    image: kit.plush.image,
     alt: "Heartly plush fox with a feeling heart",
     tone: "bg-[#eef4dc]",
   },
@@ -70,7 +70,7 @@ const steps = [
     title: "Explore a card",
     description:
       "Look at the matching card to discover more about the feeling.",
-    image: "/assets/product-icons/emotion-cards-fan.png",
+    image: kit.cards.image,
     alt: "Heartly emotion cards",
     tone: "bg-[#fff0dd]",
   },
@@ -115,7 +115,7 @@ export default function ShopPage() {
             <div className="mt-5">
               <div className="flex items-baseline gap-2">
                 <span className="text-[clamp(32px,3vw,42px)] font-extrabold tracking-tight text-navy">
-                  {formatCartPrice(cartProduct.price)}
+                  {formatPrice(cartProduct.price)}
                 </span>
               </div>
 
@@ -142,19 +142,11 @@ export default function ShopPage() {
 
       {/* Growing Through Play */}
       <section
-        className="relative isolate overflow-hidden border-y border-[#e9e0cf] px-[5%] py-8 tablet:py-10"
+        className="relative isolate overflow-hidden border-y border-[#e9e0cf] bg-white pt-8 tablet:py-10"
         aria-labelledby="growing-title"
       >
-        <Image
-          src="/assets/homepage/heartly-sunlit-meadow.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="-z-20 object-cover object-center"
-        />
-
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
+        <div className="mx-auto w-[90%] max-w-7xl">
+          <div className="max-w-3xl tablet:max-xl:max-w-[55%]">
             <h2
               id="growing-title"
               className="text-[clamp(32px,3.2vw,46px)] leading-tight text-orange"
@@ -169,7 +161,7 @@ export default function ShopPage() {
               they love.
             </p>
 
-            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-extrabold text-navy tablet:text-base">
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-extrabold text-navy max-[32rem]:flex-col tablet:text-base">
               {benefits.map((benefit) => (
                 <li key={benefit} className="flex items-center gap-2">
                   <span
@@ -193,6 +185,15 @@ export default function ShopPage() {
             </div>
           </div>
         </div>
+        <div className="relative mt-3 aspect-[1.85] max-tablet:mask-t-from-80% tablet:absolute tablet:inset-0 tablet:-z-10 tablet:mt-0 tablet:aspect-auto tablet:max-xl:mask-l-from-32% tablet:max-xl:mask-l-to-58%">
+          <Image
+            src="/assets/homepage/heartly-sunlit-meadow.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-right tablet:object-center"
+          />
+        </div>
       </section>
 
       {/* What's Inside + How It Works */}
@@ -207,14 +208,22 @@ export default function ShopPage() {
               What’s Inside
             </h2>
 
-            <ul className="mt-4 space-y-3 text-base font-extrabold text-navy">
-              {insideItems.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
+            <ul className="mt-4 grid gap-x-5 gap-y-3 text-base font-extrabold text-navy min-[32rem]:grid-cols-2 tablet:grid-cols-1">
+              {Object.values(kit).map(({ label, image }) => (
+                <li key={label} className="flex items-center gap-4 tablet:items-start tablet:gap-2.5">
+                  <Image
+                    src={image}
+                    alt=""
+                    width={80}
+                    height={64}
+                    sizes="(max-width: 900px) 80px, 0px"
+                    className="h-16 w-20 shrink-0 object-contain tablet:hidden"
+                  />
                   <span
                     aria-hidden="true"
-                    className="mt-2 size-2 shrink-0 rounded-full bg-orange"
+                    className="mt-2 hidden size-2 shrink-0 rounded-full bg-orange tablet:block"
                   />
-                  <span>{item}</span>
+                  <span>{label}</span>
                 </li>
               ))}
             </ul>
