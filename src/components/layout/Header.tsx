@@ -108,20 +108,6 @@ export function Header() {
               ))}
             </nav>
             <div className="flex items-center gap-1 wide:gap-[.7vw]">
-              <Link
-                href="/cart"
-                aria-label={`Shopping cart${cartCount ? ` with ${cartCount} ${cartCount === 1 ? "item" : "items"}` : ""}`}
-                aria-current={active("/cart") ? "page" : undefined}
-                className="relative grid size-11 place-items-center rounded-full border-2 border-orange bg-white text-orange transition hover:-translate-y-0.5 hover:bg-[#fff7ee]"
-                onClick={() => setMenu(false)}
-              >
-                <ShoppingBag className="size-[max(20px,1.4vw)]" aria-hidden="true" />
-                {cartCount > 0 && (
-                  <span className="absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-navy px-1 text-[10px] font-black leading-none text-white">
-                    {cartCount > 99 ? "99+" : cartCount}
-                  </span>
-                )}
-              </Link>
               <button
                 aria-label="Search FeelieBees"
                 onClick={() => {

@@ -109,11 +109,11 @@ export function ActivityLibrary() {
             </div>
 
             <div className="flex flex-1 flex-col p-4">
-              <p className="text-xs font-extrabold text-[#f28c28]">
+              <p className="text-xs font-extrabold">
                 {activity.category}
               </p>
 
-              <h3 className="mt-1.5 text-xl leading-tight">
+              <h3 className="mt-1.5 text-xl leading-tight text-orange">
                 {activity.title}
               </h3>
 

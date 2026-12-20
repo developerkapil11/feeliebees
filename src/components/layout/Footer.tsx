@@ -1,3 +1,4 @@
+
 "use client";
 
 import { usePathname } from "next/navigation";
@@ -121,20 +122,20 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Meadow + Heartly */}
+     {/* Meadow + Heartly */}
       <div
         className="
           relative
           col-start-1
           col-end-3
           row-start-2
-          pb-3
           w-full
-          tablet:pb-0
+          pb-3
           tablet:h-20.75
+          tablet:pb-0
         "
       >
-        {/* Full Meadow Image */}
+        {/* Full Meadow Image with Natural Ground Shadow */}
         <Image
           src="/assets/footer/footer-book-meadow.png"
           alt=""
@@ -143,26 +144,27 @@ export function Footer() {
           sizes="100vw"
           className="
             absolute
-            bottom-0
+            bottom-0.75
             left-0
+            z-10
             block
             h-auto
             w-full
             max-w-none
-            "
-          />
+          "
+        />
 
-        {/* Heartly, grounded between the yellow flower and mushrooms */}
+        {/* Heartly */}
         <div
           className="
             pointer-events-none
             relative
             ml-[55%]
-            z-10
+            z-20
             w-[clamp(5.5rem,26vw,7rem)]
             tablet:absolute
             tablet:ml-0
-            tablet:bottom-1.5
+            tablet:bottom-0.5
             tablet:right-[11%]
             tablet:w-41.25
           "
@@ -173,8 +175,9 @@ export function Footer() {
             width={2172}
             height={724}
             sizes="(max-width: 900px) 280px, 0px"
-            className="absolute top-[98%] left-[55%] h-auto w-[245%] max-w-none! -translate-x-1/2 -translate-y-[55%] tablet:hidden"
+            className="absolute top-[98%] left-[55%] h-auto w-[245%] max-w-none! -translate-x-1/2 translate-y-[-55%] tablet:hidden"
           />
+
           <span
             aria-hidden="true"
             className="footer-heartly-shadow absolute inset-x-0 bottom-0 h-[8%]"
@@ -204,7 +207,6 @@ export function Footer() {
             text-[12px]
             max-tablet:items-center
             max-tablet:text-center
-
             tablet:flex-row
             tablet:items-center
             tablet:justify-between
@@ -232,7 +234,10 @@ export function Footer() {
               |
             </span>
 
-            <Link href="/terms" className="transition-colors hover:text-orange">
+            <Link
+              href="/terms"
+              className="transition-colors hover:text-orange"
+            >
               Terms of Use
             </Link>
           </nav>

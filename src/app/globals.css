@@ -466,32 +466,45 @@ canvas {
   }
 }
 
-/* Match the height and angle of each sole within the bottom 8% of the artwork. */
+.footer-heartly-shadow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 8%;
+  pointer-events: none;
+}
+
 .footer-heartly-shadow::before,
 .footer-heartly-shadow::after {
   content: "";
   position: absolute;
-  left: 33%;
-  top: 75%;
-  width: 45%;
-  height: 88%;
+
+  width: 38%;
+  height: 75%;
+
   background: radial-gradient(
-    ellipse closest-side,
-    rgb(45 32 11 / 82%) 8%,
-    rgb(53 39 16 / 56%) 36%,
-    rgb(58 53 18 / 20%) 63%,
-    transparent
+    ellipse at center,
+    rgb(45 32 11 / 65%) 0%,
+    rgb(53 39 16 / 42%) 35%,
+    rgb(58 53 18 / 18%) 65%,
+    transparent 100%
   );
+
+  filter: blur(2px);
+  transform: translate(-50%, -50%);
+}
+
+.footer-heartly-shadow::before {
+  left: 33%;
+  top: 50%;
   transform: translate(-50%, -50%) rotate(-10deg);
 }
 
 .footer-heartly-shadow::after {
   left: 76%;
-  top: 61%;
-  width: 48%;
+  top: 50%;
   transform: translate(-50%, -50%) rotate(12deg);
 }
-
 .site-footer > p {
   color: var(--color-navy);
   font-weight: 800;

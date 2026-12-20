@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Heart } from "lucide-react";
 import { notFound } from "next/navigation";
-
+import AmazonButton from "@/components/ui/amazon-button";
 import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import { ProductGallery } from "@/components/shop/product-gallery";
 import { button } from "@/components/ui/page-ui";
@@ -125,9 +125,7 @@ export default function ShopPage() {
             </div>
 
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row tablet:flex-col desktop:flex-row">
-              <AddToCartButton
-                className={`${button} button-orange px-6`}
-              />
+              <AmazonButton label="Buy on Amazon"/>
 
               <Link
                 href={LEARN_MORE_URL}
