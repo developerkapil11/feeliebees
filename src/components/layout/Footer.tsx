@@ -150,6 +150,7 @@ export function Footer() {
           pb-3
           tablet:h-30
           tablet:pb-0
+          desktop:h-36
         "
       >
         {/* Full Meadow Image with Natural Ground Shadow */}
