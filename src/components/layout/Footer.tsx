@@ -32,26 +32,43 @@ export function Footer() {
             tablet:pb-4
           "
         >
-          {/* Logo */}
-          <div className="relative z-10 col-start-1 row-start-2 flex items-start justify-end self-center pr-[10%] pb-4 tablet:row-start-1 tablet:justify-start tablet:self-start tablet:p-0">
-            <Link
-              href="/"
-              aria-label="FeelieBees home"
-              className="
-                block
-                w-[clamp(6rem,32vw,8.25rem)]
-                tablet:w-40
-                [&_svg]:block
-                [&_svg]:h-auto
-                [&_svg]:w-full
-                [&_img]:block
-                [&_img]:h-auto
-                [&_img]:w-full
-              "
-            >
-              <FooterLogo />
-            </Link>
-          </div>
+
+        {/* Logo */}
+        <div
+          className="
+            relative
+            z-10
+            col-start-1
+            row-start-2
+            flex
+            min-w-0
+            items-center
+            justify-end
+            self-center
+            overflow-visible
+            pr-[10%]
+            pb-4
+            tablet:row-start-1
+            tablet:justify-start
+            tablet:self-start
+            tablet:p-0
+          "
+        >
+          <Link
+            href="/"
+            aria-label="FeelieBees home"
+            className="
+              block
+              w-[clamp(7rem,32vw,9rem)]
+              shrink-0
+              overflow-visible
+              tablet:w-40
+            "
+          >
+            <FooterLogo />
+          </Link>
+        </div>
+
 
           {/* Center Content */}
           <div className="col-span-2 row-start-1 px-[7%] pt-6 pb-4 text-center tablet:col-span-1 tablet:col-start-2 tablet:px-0 tablet:pt-2 tablet:pb-0 tablet:text-left">
@@ -131,7 +148,7 @@ export function Footer() {
           row-start-2
           w-full
           pb-3
-          tablet:h-20.75
+          tablet:h-30
           tablet:pb-0
         "
       >

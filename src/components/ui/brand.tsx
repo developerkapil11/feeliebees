@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 
 export function Bee({ className = "" }: { className?: string }) {
@@ -18,13 +19,16 @@ export function Bee({ className = "" }: { className?: string }) {
           <stop offset="1" stopColor="#65d7ff" />
         </linearGradient>
       </defs>
+
       <path
         d="M33 31C8 26 13 9 23 13c10 3 15 13 16 18M43 27C29 5 43 0 48 9c5 8 1 15-2 20"
         fill="url(#bee-wing)"
         stroke="#38b9e8"
         strokeWidth="2"
       />
+
       <path d="m15 49-9 5 9 2" fill="#132127" />
+
       <ellipse
         cx="39"
         cy="45"
@@ -35,11 +39,13 @@ export function Bee({ className = "" }: { className?: string }) {
         stroke="#e9a600"
         strokeWidth="1.5"
       />
+
       <path
         d="M25 29c-4 13 3 29 14 33M39 24c-4 14 4 29 15 32"
         stroke="#18232b"
         strokeWidth="8"
       />
+
       <ellipse
         cx="62"
         cy="32"
@@ -48,23 +54,28 @@ export function Bee({ className = "" }: { className?: string }) {
         transform="rotate(-20 62 32)"
         fill="url(#bee-yellow)"
       />
+
       <ellipse cx="59" cy="27" rx="3.2" ry="5" fill="#fff" />
       <ellipse cx="68" cy="24" rx="3.2" ry="5" fill="#fff" />
       <ellipse cx="60" cy="28" rx="1.8" ry="3" fill="#12243b" />
       <ellipse cx="69" cy="25" rx="1.8" ry="3" fill="#12243b" />
+
       <path
         d="M62 37q6 4 9-3M54 17q-4-7-7-6M66 14q0-8 4-9"
         stroke="#253644"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
+
       <circle cx="58" cy="36" r="3" fill="#ff9155" />
+
       <path
         d="m30 63-4 6m20-10 1 7"
         stroke="#253644"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
+
       <path
         d="M11 64Q0 66 3 73"
         stroke="#76b8be"
@@ -94,8 +105,15 @@ export function FooterLogo() {
       alt="Feelie Bees"
       width={2000}
       height={2000}
-      className="h-19 w-21.5 object-contain min-[1900px]:h-[5vw] min-[1900px]:w-[5.8vw] min-[701px]:max-[1101px]:h-16 min-[701px]:max-[1101px]:w-18.5 max-desktop:size-17"
       priority
+      sizes="(max-width: 700px) 112px, (max-width: 1100px) 96px, 112px"
+      className="
+        block
+        h-auto
+        w-full
+        max-w-[112px]
+        object-contain
+      "
     />
   );
 }
@@ -142,7 +160,11 @@ export function Emblem({
   return (
     <span
       aria-hidden="true"
-      className={`emblem emblem-${type} inline-flex shrink-0 items-center justify-center ${circle ? "emblem-circle size-[clamp(66px,6.65vw,109px)] wide:size-[6.65vw]" : "size-[clamp(34px,3.4vw,57px)] wide:size-[3.4vw]"} ${className}`}
+      className={`emblem emblem-${type} inline-flex shrink-0 items-center justify-center ${
+        circle
+          ? "emblem-circle size-[clamp(66px,6.65vw,109px)] wide:size-[6.65vw]"
+          : "size-[clamp(34px,3.4vw,57px)] wide:size-[3.4vw]"
+      } ${className}`}
     >
       <Image
         src={`/assets/illustrated-icons/${type}.webp`}
